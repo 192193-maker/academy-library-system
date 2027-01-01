@@ -1,4 +1,4 @@
-# Academy Library – Book Borrowing System
+# Academy Library - Book Borrowing System
 
 ---
 
@@ -18,27 +18,27 @@
 
 | Attributes | Methods |
 |---|---|
-| `id` – book ID number | `mark_borrowed(date)` – makes the book borrowed, saves the borrowing date and the due date (+14 days) |
-| `title` | `mark_returned(date)` – makes the book available and saves the return date |
-| `author` | `calculate_fine()` – returns the fine (1 dinar for each late day) |
-| `available` – True or False | |
+| `id` - book ID number | `mark_borrowed(date)` - makes the book borrowed, saves the borrowing date and the due date (+14 days) |
+| `title` | `mark_returned(date)` - makes the book available and saves the return date |
+| `author` | `calculate_fine()` - returns the fine (1 dinar for each late day) |
+| `available` - True or False | |
 | `borrow_date`, `due_date`, `return_date` | |
 
 **Student**
 
 | Attributes | Methods |
 |---|---|
-| `number` – registration number | `check_password(password)` – checks if the password is correct |
-| `name` | `can_borrow()` – True if the student has less than 3 books |
-| `password` – library password | |
-| `books` – list of borrowed books | |
+| `number` - registration number | `check_password(password)` - checks if the password is correct |
+| `name` | `can_borrow()` - True if the student has less than 3 books |
+| `password` - library password | |
+| `books` - list of borrowed books | |
 
 **Library**
 
 | Attributes | Methods |
 |---|---|
-| `books` – list of all books | `add_student(student)`, `add_book(book)` |
-| `students` – list of all students | `find_student(number)`, `find_book(id)` |
+| `books` - list of all books | `add_student(student)`, `add_book(book)` |
+| `students` - list of all students | `find_student(number)`, `find_book(id)` |
 | | `borrow_book(number, password, id, date)` |
 | | `return_book(number, id, date)` |
 | | `show_books()` |
@@ -53,9 +53,9 @@
 
 | Relationship | Multiplicity | Meaning |
 |---|---|---|
-| Library – Student | 1 to 0..* | One library has many registered students. |
-| Library – Book | 1 to 0..* | One library has many books. |
-| Student – Book (borrows) | 0..1 to 0..3 | A student can borrow 0 to 3 books at the same time. A book is borrowed by no student or by one student only. |
+| Library - Student | 1 to 0..* | One library has many registered students. |
+| Library - Book | 1 to 0..* | One library has many books. |
+| Student - Book (borrows) | 0..1 to 0..3 | A student can borrow 0 to 3 books at the same time. A book is borrowed by no student or by one student only. |
 
 ---
 
@@ -201,7 +201,7 @@ if __name__ == "__main__":
 ### How the program handles borrowing
 
 `borrow_book(number, password, id, date)`:
-1. Finds the student and checks the password with `check_password()`. If the student is not registered or the password is wrong → **Access denied**.
+1. Finds the student and checks the password with `check_password()`. If the student is not registered or the password is wrong -> **Access denied**.
 2. Checks that the book is **available**.
 3. Checks that the student has less than 3 books with `can_borrow()`.
 4. Calls `book.mark_borrowed(date)`: the book becomes borrowed, the **borrowing date** is saved, and the **due date = borrowing date + 14 days**.
@@ -220,12 +220,12 @@ if __name__ == "__main__":
 `calculate_fine()`:
 ```
 late_days = return_date - due_date
-if late_days > 0:  fine = late_days × 1 dinar
+if late_days > 0:  fine = late_days * 1 dinar
 else:              fine = 0
 ```
 
-**Example from the output:** Sara borrowed *Database Systems* on 2026-12-03 → due date 2026-12-17. She returned it on 2026-12-22 → 5 days late → fine = 5 × 1 = **5 dinars**.
-Ahmed returned *Python Basics* on 2026-12-10, before the due date 2026-12-15 → **no fine**.
+**Example from the output:** Sara borrowed *Database Systems* on 2026-12-03 -> due date 2026-12-17. She returned it on 2026-12-22 -> 5 days late -> fine = 5 * 1 = **5 dinars**.
+Ahmed returned *Python Basics* on 2026-12-10, before the due date 2026-12-15 -> **no fine**.
 
 ### Program output
 
