@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#333" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="560" fill="white"/>
+
+  <!-- System boundary -->
+  <rect x="170" y="30" width="730" height="500" fill="#f8fafc" stroke="#333" stroke-width="2"/>
+  <text x="535" y="60" text-anchor="middle" font-size="20" font-weight="bold">Academy Library System</text>
+
+  <!-- Actor: Student -->
+  <g stroke="#333" stroke-width="2" fill="none">
+    <circle cx="90" cy="215" r="15"/>
+    <line x1="90" y1="230" x2="90" y2="275"/>
+    <line x1="65" y1="245" x2="115" y2="245"/>
+    <line x1="90" y1="275" x2="70" y2="310"/>
+    <line x1="90" y1="275" x2="110" y2="310"/>
+  </g>
+  <text x="90" y="335" text-anchor="middle" font-size="16" font-weight="bold">Student</text>
+
+  <!-- Actor: Librarian -->
+  <g stroke="#333" stroke-width="2" fill="none">
+    <circle cx="990" cy="175" r="15"/>
+    <line x1="990" y1="190" x2="990" y2="235"/>
+    <line x1="965" y1="205" x2="1015" y2="205"/>
+    <line x1="990" y1="235" x2="970" y2="270"/>
+    <line x1="990" y1="235" x2="1010" y2="270"/>
+  </g>
+  <text x="990" y="295" text-anchor="middle" font-size="16" font-weight="bold">Librarian</text>
+
+  <!-- Use cases -->
+  <g fill="#e0ecff" stroke="#1e3a8a" stroke-width="2">
+    <ellipse cx="320" cy="120" rx="85" ry="32"/>
+    <ellipse cx="320" cy="260" rx="85" ry="32"/>
+    <ellipse cx="320" cy="420" rx="85" ry="32"/>
+    <ellipse cx="560" cy="260" rx="85" ry="32"/>
+    <ellipse cx="560" cy="420" rx="85" ry="32"/>
+    <ellipse cx="790" cy="170" rx="85" ry="32"/>
+    <ellipse cx="790" cy="310" rx="85" ry="32"/>
+  </g>
+  <g font-size="16" text-anchor="middle">
+    <text x="320" y="126">View Books</text>
+    <text x="320" y="266">Borrow Book</text>
+    <text x="320" y="426">Return Book</text>
+    <text x="560" y="266">Login</text>
+    <text x="560" y="426">Pay Fine</text>
+    <text x="790" y="176">Add Student</text>
+    <text x="790" y="316">Add Book</text>
+  </g>
+  <g font-size="12" fill="#555" text-anchor="middle">
+    <text x="560" y="310">(number + password)</text>
+    <text x="560" y="470">[if returned late]</text>
+    <text x="320" y="310">(max 3 books, 14 days)</text>
+  </g>
+
+  <!-- Actor lines -->
+  <g stroke="#333" stroke-width="1.8">
+    <line x1="115" y1="235" x2="240" y2="132"/>
+    <line x1="115" y1="250" x2="235" y2="260"/>
+    <line x1="115" y1="265" x2="245" y2="405"/>
+    <line x1="965" y1="195" x2="875" y2="172"/>
+    <line x1="965" y1="215" x2="873" y2="300"/>
+  </g>
+
+  <!-- include / extend -->
+  <g stroke="#333" stroke-width="1.6" stroke-dasharray="7,5" fill="none">
+    <line x1="405" y1="260" x2="475" y2="260" marker-end="url(#arrow)"/>
+    <line x1="475" y1="420" x2="405" y2="420" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="13" text-anchor="middle" font-style="italic">
+    <text x="440" y="250">«include»</text>
+    <text x="440" y="410">«extend»</text>
+  </g>
+</svg>
